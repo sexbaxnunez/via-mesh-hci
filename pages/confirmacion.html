@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- Permite que el navegador use el ancho real del celular. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte recibido (simulación) | VÍA MESH</title>
+<!-- Conecta este HTML con el CSS compartido. -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- Header sincronizado con index.html -->
+<header class="cabecera">
+  <div class="contenedor barra">
+    <div class="marca-grupo">
+      <a class="marca" href="index.html">
+        <img src="iconos/favicon.svg" alt="" width="40" height="40">VÍA MESH
+      </a>
+      <span class="pill-mesh">
+        <span class="punto-mesh" aria-hidden="true"></span>COE Chosica · 18 nodos mesh
+      </span>
+    </div>
+
+    <nav aria-label="Navegación principal">
+      <ul class="menu">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+        <li>
+          <details class="desplegable">
+            <summary>Emergencia</summary>
+            <ul class="submenu">
+              <li><a href="index.html#orientador">Orientador de riesgo</a></li>
+              <li><a href="index.html#multimodal">Guía multimodal</a></li>
+              <li><a href="index.html#manos-libres">Voz y gestos</a></li>
+              <li><a href="index.html#mapa">Ruta de evacuación</a></li>
+              <li><a href="index.html#mochila">Mochila de emergencia</a></li>
+              <li><a href="index.html#reporte">Reporte de estado</a></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="desplegable">
+            <summary>IA y Prevención</summary>
+            <ul class="submenu">
+              <li><a href="index.html#recomendaciones">Recomendaciones</a></li>
+              <li><a href="index.html#reconocimiento-imagen">Escaneo por imagen</a></li>
+              <li><a href="index.html#asistente">Asistente preventivo</a></li>
+              <li><button id="btn-alto-contraste" type="button" class="boton-limpio">Modo alto contraste</button></li>
+            </ul>
+          </details>
+        </li>
+        <li>
+          <details class="desplegable">
+            <summary>Autoridades</summary>
+            <ul class="submenu">
+              <li><a href="index.html#historial">Historial de incidentes</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="recursos.html">Video y guía</a></li>
+        <li>
+          <button id="btn-tema" type="button" class="btn-tema-nav" aria-pressed="false">🌙 Modo oscuro</button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido" class="contenedor seccion">
+  <div class="confirmacion tarjeta">
+    <p class="etiqueta">HU-002 · Siguiente paso</p>
+    <h1>Reporte de prueba registrado</h1>
+    <p class="aviso"><strong>Esto es una simulación.</strong> No se envió ningún mensaje, no se guardó ningún dato y ningún líder comunitario recibió tu reporte.</p>
+    <h2>Cómo funcionaría en una emergencia real</h2>
+    <ol>
+      <li>Tu teléfono enviaría el estado (verde o rojo) a los celulares cercanos por la red mesh.</li>
+      <li>El mensaje saltaría de teléfono en teléfono hasta el panel del líder comunitario.</li>
+      <li>El líder vería quién ya evacuó y a quién debe ayudar primero.</li>
+    </ol>
+    <p>
+      <a class="boton" href="index.html#reporte">Volver al reporte</a>
+      <a class="enlace" href="index.html#inicio">Ir al inicio</a>
+    </p>
+  </div>
+</main>
+
+<footer class="pie">
+  <div class="contenedor">
+    <p><strong>VÍA MESH</strong> · Proyecto académico, ODS 11: ciudades y comunidades sostenibles</p>
+    <p>Contacto de ejemplo: hola@ejemplo.org</p>
+    <nav class="redes" aria-label="Redes sociales de referencia">
+      <!-- Páginas generales de las redes; reemplazar por cuentas del proyecto. -->
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/facebook.svg" alt="" width="24" height="24">Facebook</a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/instagram.svg" alt="" width="24" height="24">Instagram</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="iconos/youtube.svg" alt="" width="24" height="24">YouTube</a>
+    </nav>
+    <p>© 2026 VÍA MESH · Ejemplo educativo · <a href="FUENTES.txt">Créditos de recursos</a></p>
+  </div>
+</footer>
+
+<!-- Botón flotante para alternar Modo Claro / Modo Oscuro -->
+<button id="btn-tema-flotante" type="button" class="boton-tema-flotante" aria-label="Cambiar entre modo claro y modo oscuro" title="Cambiar modo claro / oscuro">🌙</button>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btnTemaNav = document.getElementById('btn-tema');
+    const btnTemaFlotante = document.getElementById('btn-tema-flotante');
+    const btnAltoContraste = document.getElementById('btn-alto-contraste');
+
+    function aplicarTema(tema) {
+      const esOscuro = tema === 'dark';
+      document.documentElement.setAttribute('data-theme', esOscuro ? 'dark' : 'light');
+      localStorage.setItem('via_tema', esOscuro ? 'dark' : 'light');
+
+      if (btnTemaNav) {
+        btnTemaNav.textContent = esOscuro ? '☀️ Modo claro' : '🌙 Modo oscuro';
+        btnTemaNav.setAttribute('aria-pressed', String(esOscuro));
+      }
+      if (btnTemaFlotante) {
+        btnTemaFlotante.textContent = esOscuro ? '☀️' : '🌙';
+        btnTemaFlotante.setAttribute('aria-label', esOscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
+      }
+    }
+
+    const temaGuardado = localStorage.getItem('via_tema');
+    const prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    aplicarTema(temaGuardado || (prefiereOscuro ? 'dark' : 'light'));
+
+    function alternarTema() {
+      const actual = document.documentElement.getAttribute('data-theme');
+      aplicarTema(actual === 'dark' ? 'light' : 'dark');
+    }
+
+    if (btnTemaNav) btnTemaNav.addEventListener('click', alternarTema);
+    if (btnTemaFlotante) btnTemaFlotante.addEventListener('click', alternarTema);
+
+    if (localStorage.getItem('via_alto_contraste') === '1') {
+      document.body.classList.add('alto-contraste');
+      if (btnAltoContraste) btnAltoContraste.textContent = 'Desactivar alto contraste';
+    }
+    if (btnAltoContraste) {
+      btnAltoContraste.addEventListener('click', () => {
+        const activo = document.body.classList.toggle('alto-contraste');
+        localStorage.setItem('via_alto_contraste', activo ? '1' : '0');
+        btnAltoContraste.textContent = activo ? 'Desactivar alto contraste' : 'Modo alto contraste';
+      });
+    }
+  });
+</script>
+</body>
+</html>
