@@ -18,15 +18,17 @@ VÍA MESH es una plataforma web responsive centrada en el usuario para apoyar la
 - `js/main.js`: lógica interactiva unificada de la aplicación.
 - `assets/`: recursos multimedia (`audio/`, `fonts/`, `icons/`, `images/`, `videos/`).
 - `docs/README.md`: documentación general del proyecto y créditos de recursos.
+- `favicon.ico`: ícono de sitio web en la raíz.
+- `.gitignore`: exclusión de archivos locales del entorno de desarrollo.
 
 ## Ejecución y despliegue
-- **Enlace público (GitHub Pages):** `[Agregar aquí la URL https://... una vez activado GitHub Pages]`
+- **Enlace público (GitHub Pages):** `https://sexbaxnunez.github.io/via-mesh-hci/pages/index.html` (también accesible desde la raíz `https://sexbaxnunez.github.io/via-mesh-hci/`).
 - **Uso local en desarrollo:** abrir el proyecto con Live Server (`http://localhost:...` o `http://127.0.0.1:...`). El reconocimiento de voz del navegador requiere contexto seguro (`https://` en GitHub Pages o `localhost`) y un navegador compatible como Google Chrome o Microsoft Edge.
 
 ## Créditos y fuentes de recursos
-- **Foto `mochila.jpg`:** Unsplash, `https://images.unsplash.com/photo-1553062407-98eeb64c6a62` (licencia: `https://unsplash.com/license`). Uso ilustrativo.
-- **Íconos Facebook, Instagram y YouTube:** Simple Icons v15, `https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md`. Las marcas pertenecen a sus respectivos titulares.
-- **Favicon y `mapa-evacuacion.svg`:** SVG originales elaborados para este proyecto (esquema ilustrativo).
-- **Guías de voz offline (`assets/audio/`):** `riesgo-leve.mp3`, `riesgo-intermedio.mp3` y `peligro-inminente.mp3` para reproducción local offline.
+- **Foto `mochila.jpg`:** Unsplash, `https://images.unsplash.com/photo-1553062407-98eeb64c6a62` (licencia: `https://unsplash.com/license`). Ilustrativa.
+- **Íconos Facebook, Instagram y YouTube:** Simple Icons v15, `https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md`. Las marcas pertenecen a sus titulares.
+- **Favicon y `mapa-evacuacion.svg`:** SVG originales para este proyecto (esquema ilustrativo).
+- **Guías de voz offline (`assets/audio/`):** `riesgo-leve.mp3`, `riesgo-intermedio.mp3` y `peligro-inminente.mp3` para reproducción local sin depender de conexión ni síntesis del sistema.
 - **Video de referencia:** UNESCO en español, *Los Objetivos de Desarrollo Sostenible: qué son y cómo alcanzarlos*. `https://www.youtube.com/watch?v=MCKH5xk8X-g` (se inserta desde YouTube, no se descarga).
-- **Enlaces de redes sociales:** los enlaces del pie de página llevan a páginas generales; reemplazar por las del proyecto si corresponde.
+- **Enlaces de redes sociales:** los enlaces de redes llevan a páginas generales; reemplazar por las del proyecto si corresponde.
