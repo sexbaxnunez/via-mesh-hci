@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VÍA MESH | Plataforma de Respuesta Comunitaria</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
+</head>
+<body>
+<!-- Banner de simulacro (HU-048) -->
+<div id="banner-prueba" class="banner-prueba oculto" role="alert" aria-live="assertive">
+  ⚠️ MODO PRUEBA ACTIVADO — Simulacro coordinado COE Chosica en curso
+</div>
+
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<div class="app">
+<aside class="sidebar" aria-label="Espacio de trabajo VÍA">
+  <a class="marca-lateral" href="#inicio"><span class="logo-badge"><img src="../assets/icons/favicon.svg" alt="" width="24" height="24"></span><span>VÍA <small class="submarca">OPERACIONES</small></span></a>
+  <div class="caja-rol"><span class="etq-lateral">ESPACIO DE TRABAJO</span>
+    <div class="switch-rol" role="tablist" aria-label="Elige tu rol">
+      <button type="button" role="tab" data-rol="residente">Residente</button>
+      <button type="button" role="tab" data-rol="lider">Líder</button>
+      <button type="button" role="tab" data-rol="autoridad">Autoridad</button></div></div>
+  <span class="etq-lateral">OPERACIÓN</span>
+  <nav id="nav-lateral" class="nav-lateral" aria-label="Secciones"></nav>
+  <div class="pie-lateral"><p class="estado-red"><span class="punto-verde"></span> Internet + Mesh activos<br><small>18 nodos sincronizados</small></p>
+    <div class="usuario-lateral"><span class="avatar" id="avatar-rol">AL</span><span><strong id="nombre-rol">Andrea López</strong><br><small id="sub-rol">Residente</small></span></div></div>
+</aside>
+<div class="contenido-app">
+<header class="topbar">
+  <span class="estado-red"><span class="punto-verde" aria-hidden="true"></span> COE Chosica · 18 nodos mesh</span>
+  <div class="topbar-acc">
+    <button type="button" id="btn-contraste" class="btn-contraste" aria-pressed="false" title="Alto contraste (HU-018)">◐ Alto contraste</button>
+    <button type="button" id="btn-simulacro" class="btn-contraste" data-solo="lider autoridad">Activar Simulacro</button>
+    <button type="button" id="btn-crear-alerta" class="boton boton-peligro boton-chico" data-solo="lider autoridad">🔔 Crear alerta</button>
+    <button type="button" id="btn-notificaciones" class="btn-campana" aria-label="Abrir notificaciones, 3 pendientes" aria-expanded="false" aria-controls="drawer-notificaciones">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+      <span id="badge-campana" class="badge-campana">3</span></button>
+  </div>
+</header>
+
+<main id="contenido">
+  <!-- SECCIÓN HERO -->
+  <section id="inicio" class="seccion-hero contenedor" aria-labelledby="titulo">
+    <div class="hero-card dos-columnas">
+      <div>
+        <p class="eyebrow-azul">PLATAFORMA DE RESPUESTA COMUNITARIA</p>
+        <h1 id="titulo">Decisiones claras cuando cada segundo cuenta.</h1>
+        <p class="hero-desc">VÍA conecta autoridades, líderes comunitarios y residentes durante huaicos e inundaciones. Esta web centraliza la información operativa y mantiene orientadas a las familias incluso cuando falla internet.</p>
+        <div class="hero-acciones">
+          <a class="boton boton-peligro" href="#mapa">Abrir centro de operaciones &rsaquo;</a>
+          <a class="boton boton-secundario-oscuro" href="#reporte">Reportar mi estado</a>
+        </div>
+        <ul class="hero-checks">
+          <li>✓ Información en tiempo real</li>
+          <li>✓ Enlace con red mesh</li>
+          <li>✓ Acciones según cada rol</li>
+        </ul>
+      </div>
+
+      <aside class="ecosistema-box" aria-label="Arquitectura del ecosistema VÍA">
+        <div class="ecosistema-top">
+          <span class="ecosistema-label">ECOSISTEMA VÍA</span>
+          <span class="pill-operativo">Operativo</span>
+        </div>
+
+        <div class="eco-nodo eco-nodo-principal">
+          <span class="eco-icono" aria-hidden="true">⊞</span>
+          <div>
+            <strong>Centro de operaciones web</strong>
+            <p>Autoridades y líderes coordinan</p>
+          </div>
+        </div>
+
+        <div class="eco-divisor"><span>INTERNET SEGURO · PUENTE LOCAL</span></div>
+
+        <div class="eco-subgrid">
+          <div class="eco-nodo">
+            <span class="eco-icono" aria-hidden="true">((o))</span>
+            <div>
+              <strong>Puente mesh</strong>
+              <p>Replica alertas localmente</p>
+            </div>
+          </div>
+          <div class="eco-nodo">
+            <span class="eco-icono" aria-hidden="true">👥</span>
+            <div>
+              <strong>App residente</strong>
+              <p>Funciona sin internet</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="eco-alerta-banner" role="status">
+          <span aria-hidden="true">🔔</span>
+          <span>Una alerta llega por internet y continúa por la red local.</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SECCIÓN CÓMO FUNCIONA -->
+  <section id="como-funciona" class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div>
+          <p class="eyebrow">CÓMO AYUDA</p>
+          <h2>Una plataforma, tres respuestas coordinadas</h2>
+        </div>
+        <p class="nota">VÍA muestra únicamente la información que cada persona necesita para actuar.</p>
+      </div>
+      <div class="tarjetas">
+        <article class="tarjeta tarjeta-borde-azul">
+          <span class="badge-rol badge-azul">RESIDENTE</span>
+          <h3>1. Entiende tu riesgo</h3>
+          <p>Evalúa el nivel de amenaza en tu quebrada y recibe instrucciones claras al instante sin conexión.</p>
+          <a href="#orientador" class="link-flecha">Ir al orientador &rsaquo;</a>
+        </article>
+        <article class="tarjeta tarjeta-borde-verde">
+          <span class="badge-rol badge-verde">LÍDER COMUNITARIO</span>
+          <h3>2. Visualiza rutas y bloqueos</h3>
+          <p>Consulta el mapa operativo con incidentes activos, nodos sincronizados y rutas alternas validadas.</p>
+          <a href="#mapa" class="link-flecha">Ver mapa operativo &rsaquo;</a>
+        </article>
+        <article class="tarjeta tarjeta-borde-rojo">
+          <span class="badge-rol badge-rojo">AUTORIDAD / COE</span>
+          <h3>3. Coordina equipos y reportes</h3>
+          <p>Recibe reportes de estado por texto o voz, gestiona notificaciones y despacha brigadas en campo.</p>
+          <a href="#reporte" class="link-flecha">Enviar o revisar reporte &rsaquo;</a>
+        </article>
+      </div>
+    
+      <div class="banner-rol"><div><span class="eyebrow-ambar">LISTO PARA EMPEZAR</span><h3 id="rol-texto">Estás ingresando como residente.</h3><p>Tu espacio ya tiene las herramientas de tu rol. Cambia de rol en la barra lateral para probar los tres paneles.</p></div><button type="button" id="btn-ir-panel" class="boton boton-peligro">Ir a mi panel ›</button></div>
+    </div>
+  </section>
+
+  <!-- HU-018/HU-001/HU-002/HU-005/HU-013/HU-016/HU-017: APP DEL RESIDENTE (mockups móviles) -->
+  <section id="app-residente" hidden class="seccion"><div class="contenedor">
+    <p class="eyebrow">SEGMENTO 1 · RESIDENTE · PANEL DE PRUEBA</p><h2>Prueba VÍA como residente</h2>
+    <p class="subtitulo-seccion">Panel web del residente. Toca “Simular alerta activa” y sigue el recorrido: alerta, evacuación con ruta, zona segura y confirmación. Todos los botones funcionan.</p>
+    <div class="res-layout">
+      <div class="res-panel" id="phone"><nav id="ph-tabs" class="ph-tabs" aria-label="Secciones de la app"></nav><div id="ph-pantalla" class="ph-pantalla"></div></div>
+    </div>
+    <ol class="pasos-prueba"><li><strong>Inicio</strong> · estado de zona y preparación (HU-016, HU-017)</li><li><strong>Alerta disruptiva</strong> · pantalla roja completa (HU-001)</li><li><strong>Ruta</strong> · una sola flecha hacia la zona segura (HU-002)</li><li><strong>Zona segura</strong> · “Estoy a salvo” avisa al líder (HU-005)</li><li><strong>Familia</strong> · estado de familiares en red mesh (HU-013)</li><li><strong>Perfil</strong> · alto contraste (HU-018)</li></ol></div></section>
+
+  <!-- HU-025/HU-027: RESUMEN DEL SECTOR (mockup 7) -->
+  <section id="resumen" hidden class="seccion"><div class="contenedor">
+    <div class="encabezado-seccion"><div><p class="eyebrow">ESTADO DE TU COMUNIDAD · HU-025</p><h2>Sector Norte, Chosica</h2><p class="subtitulo-seccion">Coordina a tus vecinos y mantén el enlace con el COE local.</p></div><span class="pill-tiempo"><span class="punto-verde"></span> Actualizado hace 20 segundos</span></div>
+    <div class="kpi-grid"><article class="kpi-card kpi-verde"><span class="kpi-titulo">VECINOS REGISTRADOS</span><strong id="rs-total" class="kpi-valor texto-verde">0</strong><span class="kpi-sub">conectados por mesh</span></article>
+    <article class="kpi-card kpi-rojo"><span class="kpi-titulo">A SALVO</span><strong id="rs-salvo" class="kpi-valor texto-verde">0</strong><span class="kpi-sub" id="rs-pct"></span></article>
+    <article class="kpi-card kpi-azul"><span class="kpi-titulo">EN CAMINO</span><strong id="rs-camino" class="kpi-valor texto-azul">0</strong><span class="kpi-sub">último reporte hace 2 min</span></article>
+    <article class="kpi-card kpi-ambar"><span class="kpi-titulo">SIN RESPUESTA</span><strong id="rs-sin" class="kpi-valor texto-rojo">0</strong><span class="kpi-sub">requieren seguimiento</span></article></div>
+    <div class="grid-resumen"><div class="card-panel"><div class="card-top"><div><span class="eyebrow-mini">SITUACIÓN ACTUAL</span><h3>Mapa de incidentes</h3></div><button type="button" class="link-boton" data-ir="mapa">Abrir mapa ›</button></div><div id="mini-mapa" class="mini-mapa-resumen" aria-hidden="true"></div></div>
+    <div class="card-panel"><div class="card-top"><div><span class="eyebrow-mini">PRIORIDAD</span><h3>Vecinos por atender</h3></div><span class="pill-critico">● EN VIVO</span></div><div id="lista-prioridad"></div><button type="button" class="boton boton-secundario boton-ancho" data-ir="vecinos">Ver todos</button></div></div>
+    <div class="grid-resumen dos"><div class="card-panel"><span class="eyebrow-mini">RED DE RESPUESTA</span><h3>Alcance de la alerta</h3><p><strong class="texto-verde grande">18 de 24</strong> vecinos alcanzables por internet + red mesh local.</p></div>
+    <div class="card-panel"><span class="eyebrow-mini">RUTA RECOMENDADA</span><h3>Parque Central</h3><p class="nota">Ruta norte habilitada · 320 metros</p><button type="button" class="link-boton" data-ir="mapa">Ver ruta ›</button></div></div>
+  </div></section>
+
+  <!-- HU-001: ORIENTADOR DE RIESGO -->
+  <section id="orientador" hidden class="seccion">
+    <div class="contenedor">
+      <p class="eyebrow">HU-001 · ORIENTADOR DE RIESGO</p>
+      <h2>¿Qué nivel de amenaza observas en tu sector?</h2>
+      <p class="subtitulo-seccion">Selecciona el nivel de alerta para visualizar el protocolo inmediato.</p>
+      <fieldset class="orientador">
+        <legend>Nivel de amenaza actual</legend>
+        <input type="radio" id="zona-baja" name="riesgo" class="radio-riesgo" checked>
+        <label for="zona-baja">Riesgo leve (Monitoreo)</label>
+        <input type="radio" id="zona-media" name="riesgo" class="radio-riesgo">
+        <label for="zona-media">Riesgo medio (Precaución)</label>
+        <input type="radio" id="zona-alta" name="riesgo" class="radio-riesgo">
+        <label for="zona-alta" class="alerta-roja">Peligro inminente (Evacuación)</label>
+        <div class="resultados" aria-live="polite">
+          <div class="respuesta baja"><strong>Riesgo leve:</strong> Mantente atento en tu vivienda, conserva batería y espera indicaciones del líder comunitario.</div>
+          <div class="respuesta media"><strong>Riesgo medio:</strong> Alista tu mochila de emergencia y apoya a niños, adultos mayores y personas con movilidad reducida.</div>
+          <div class="respuesta alta"><strong>Peligro inminente:</strong> Evacúa de inmediato por la ruta alterna <strong>Jr. Las Lomas</strong> hacia la zona segura <strong>A-1 (Parque Central)</strong>.</div>
+        </div>
+      </fieldset>
+    </div>
+  </section>
+
+  <!-- MAPA OPERATIVO Y RUTA DE EVACUACIÓN -->
+  <section id="mapa" hidden class="seccion" aria-labelledby="titulo-mapa">
+    <div class="contenedor">
+      <div class="encabezado-mapa">
+        <div>
+          <p class="eyebrow">NAVEGACIÓN CONECTADA · HU-004 / HU-012</p>
+          <h2 id="titulo-mapa">Mapa operativo y ruta de evacuación</h2>
+          <p class="subtitulo-seccion">Incidentes, bloqueos, equipos desplegados y rutas seguras en tiempo real.</p>
+        </div>
+
+        <div class="filtros-mapa" role="tablist" aria-label="Capas del mapa operativo">
+          <button type="button" role="tab" class="tab-mapa activo" aria-selected="true" data-capa="incidentes">Incidentes</button>
+          <button type="button" role="tab" class="tab-mapa" aria-selected="false" data-capa="bloqueos">Bloqueos</button>
+          <button type="button" role="tab" class="tab-mapa" aria-selected="false" data-capa="equipos">Equipos</button>
+          <button type="button" role="tab" class="tab-mapa" aria-selected="false" data-capa="seguras">Zonas seguras</button>
+        </div>
+      </div>
+
+      <div class="grid-mapa-operativo">
+        <div class="mapa-canvas-card">
+          <div class="mapa-tactico" id="lienzo-mapa">
+            <div class="mesh-overlay-badge">
+              <div class="mesh-icon-box" aria-hidden="true">((o))</div>
+              <span><strong>18 nodos</strong><br>sincronizados</span>
+            </div>
+
+            
+
+            <button type="button" class="pin-mapa pin-rojo" style="top: 41%; left: 28%;" data-id="040" data-tipo="incidentes" aria-label="Incidente #040: Nivel de quebrada elevado">
+              #040
+            </button>
+            <button type="button" class="pin-mapa pin-rojo" style="top: 47%; left: 53%;" data-id="041" data-tipo="bloqueos" aria-label="Incidente #041: Vía bloqueada por deslizamiento">
+              #041
+            </button>
+            <button type="button" class="pin-mapa pin-rojo activo-pin" style="top: 82%; left: 43%;" data-id="042" data-tipo="incidentes" aria-label="Incidente #042: Familia aislada en ladera">
+              #042
+            </button>
+            <button type="button" class="pin-mapa pin-azul-radar" style="top: 56%; left: 37%;" data-id="COE" data-tipo="equipos" aria-label="Centro de mando COE Chosica">
+              <span class="radar-core"></span>
+            </button>
+            <button type="button" class="pin-mapa pin-verde" style="top: 68%; left: 66%;" data-id="A1" data-tipo="seguras" aria-label="Zona segura A-1: Parque Central">
+              A-1
+            </button>
+
+            <div class="leyenda-mapa">
+              <span><i class="dot dot-rojo" aria-hidden="true"></i> 3 incidentes críticos</span>
+              <span><i class="dot dot-verde" aria-hidden="true"></i> 4 zonas seguras</span>
+              <span><i class="dot dot-azul" aria-hidden="true"></i> Centro de mando</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel-lateral-mapa" aria-label="Detalle operativo del mapa">
+          <div class="panel-lateral-header">
+            <div>
+              <span class="eyebrow-mini">EN EL MAPA</span>
+              <h3 id="titulo-panel-mapa">Incidentes activos</h3>
+            </div>
+            <span id="badge-contador-mapa" class="pill-critico">3 críticos</span>
+          </div>
+
+          <div id="lista-items-mapa" class="lista-incidentes-mapa" aria-live="polite"></div>
+
+          <div id="detalle-pin-seleccionado" class="detalle-seleccion-box" aria-live="polite">
+            <strong>Detalle #042 · Familia aislada en ladera</strong>
+            <p>Sector Norte · Ladera Alta. Equipo Alfa asignado (tiempo estimado: 3 min).</p>
+          </div>
+
+          <div class="ruta-alternativa-box">
+            <div class="ruta-alt-icono" aria-hidden="true">↱</div>
+            <div>
+              <span class="ruta-alt-label">RUTA ALTERNATIVA</span>
+              <strong id="ruta-alt-titulo">Jr. Las Lomas activa &rarr; Zona Segura A-1</strong>
+              <p id="ruta-alt-desc">Validada hace 2 minutos · Parque Central (320 m)</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- HU-003: MOCHILA DE EMERGENCIA -->
+  <section id="mochila" hidden class="seccion">
+    <div class="contenedor">
+      <p class="eyebrow">HU-016 · HU-017 · PREPARACIÓN PREVENTIVA</p>
+      <h2>Revisa tu mochila antes de evacuar.</h2>
+      <p class="subtitulo-seccion">Marca cada elemento que ya tienes listo. El progreso se calcula y se guarda en tu dispositivo, sin internet.</p>
+      <div class="moch-layout">
+        <fieldset class="lista-mochila">
+          <legend>Elementos esenciales para 24 horas</legend>
+          <div id="barra-prep-m" class="barra-prep" role="progressbar" aria-label="Progreso de la mochila" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barra-mochila"></span></div>
+          <p id="pct-mochila" class="pct-mochila">0% listo · se guarda en tu dispositivo</p>
+          <h3 class="cat-mochila">Alimentos</h3>
+          <div class="item"><input type="checkbox" id="m-agua"><label for="m-agua">Agua embotellada</label></div>
+          <div class="item"><input type="checkbox" id="m-comida"><label for="m-comida">Alimentos no perecibles</label></div>
+          <h3 class="cat-mochila">Botiquín</h3>
+          <div class="item"><input type="checkbox" id="m-botiquin"><label for="m-botiquin">Botiquín básico</label></div>
+          <div class="item"><input type="checkbox" id="m-medic"><label for="m-medic">Medicinas personales</label></div>
+          <h3 class="cat-mochila">Herramientas</h3>
+          <div class="item"><input type="checkbox" id="m-linterna"><label for="m-linterna">Linterna con pilas de repuesto</label></div>
+          <div class="item"><input type="checkbox" id="m-silbato"><label for="m-silbato">Silbato de emergencia y radio portátil</label></div>
+          <div class="item"><input type="checkbox" id="m-abrigo"><label for="m-abrigo">Manta térmica, abrigo y ropa de cambio</label></div>
+          <h3 class="cat-mochila">Documentos</h3>
+          <div class="item"><input type="checkbox" id="m-docs"><label for="m-docs">Documentos de identidad en bolsa hermética</label></div>
+          <div class="item"><input type="checkbox" id="m-copias"><label for="m-copias">Copias y lista de contactos de emergencia</label></div>
+          <div class="estado-mochila" aria-live="polite">
+            <p class="progreso"></p>
+            <p class="pendiente">Aún faltan elementos. Complétalos mientras la alerta sea leve o media.</p>
+            <p class="completa"><strong>Mochila completa.</strong> En caso de alarma, evacúa sin regresar por objetos.</p>
+          </div>
+        </fieldset>
+        <figure class="tarjeta-imagen res-foto">
+        <img class="foto" src="../assets/images/mochila.jpg" alt="Mochila de emergencia lista junto a la pared" width="1000" height="1500">
+        <figcaption>Mantén la mochila cerca de la puerta principal y libre de obstáculos.</figcaption>
+      </figure>
+      </div>
+      <button type="button" id="btn-probar-alarma" class="boton boton-peligro btn-alarma-larga">🚨 Realizar simulacro de alarma (5 s)</button>
+      <p class="nota nota-alarma">Simula la alerta real con sonido y vibración durante 5 segundos, con la marca “MODO PRUEBA”.</p>
+    </div>
+  </section>
+
+  <!-- HU-002: REPORTE DE ESTADO + VOZ -->
+  <section id="reporte" hidden class="seccion">
+    <div class="contenedor dos-columnas">
+      <div>
+        <p class="eyebrow">HU-002 · REPORTE DE ESTADO COMUNITARIO</p>
+        <h2>Avisa al líder comunitario cómo estás.</h2>
+        <p class="subtitulo-seccion">Envía tu estado por formulario o usa el asistente de voz manos libres. Tu reporte genera una alerta en la campana del líder y actualiza el panel táctico.</p>
+        <div class="aviso-info">
+          <strong>Accesibilidad multimodal:</strong> Si tienes dificultades para escribir durante la evacuación, presiona <em>"Completar reporte por voz"</em> y dicta <strong>"Estoy a salvo"</strong> o <strong>"Necesito ayuda"</strong>.
+        </div>
+      </div>
+
+      <div>
+        <form id="form-reporte" class="formulario">
+          <label for="correo">ID de residente o sector (de prueba)</label>
+          <input id="correo" type="text" required placeholder="Ej. Residente-LaderaNorte@redmesh.local" autocomplete="off">
+
+          <label for="estado">Estado actual</label>
+          <select id="estado" required>
+            <option value="">Selecciona tu estado</option>
+            <option value="Verde: a salvo / evacuado">Verde: a salvo / evacuado en zona segura</option>
+            <option value="Rojo: requiere apoyo (atrapado)">Rojo: requiere apoyo urgente (atrapado)</option>
+          </select>
+
+          <div class="check-linea">
+            <input id="acepto" type="checkbox" required>
+            <label for="acepto">Confirmo que es un reporte de validación académica.</label>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" class="boton boton-primario">Enviar reporte al COE</button>
+            <button type="button" id="btn-abrir-voz" class="boton boton-voz">🎙️ Completar reporte por voz</button>
+          </div>
+        </form>
+
+        <dialog id="modal-voz" class="modal-dialogo" aria-labelledby="titulo-voz">
+          <div class="modal-contenido">
+            <p class="eyebrow">ASISTENTE DE VOZ · ACCESIBILIDAD</p>
+            <h3 id="titulo-voz">Reporte rápido por voz</h3>
+            <p id="estado-microfono" class="estado-voz-box" aria-live="polite">Presiona "Hablar" y di: "Estoy a salvo" o "Necesito ayuda".</p>
+            <p class="transcripcion-voz"><strong>Texto detectado:</strong> <span id="texto-escuchado">...</span></p>
+            <div class="acciones-modal">
+              <button type="button" id="btn-escuchar" class="boton boton-primario">🎙️ Hablar</button>
+              <button type="button" id="btn-confirmar-voz" class="boton boton-verde oculto">Confirmar y llenar</button>
+              <button type="button" id="btn-cerrar-voz" class="boton boton-secundario">Cancelar</button>
+            </div>
+          </div>
+        </dialog>
+
+        <div id="panel-confirmacion" class="formulario oculto" role="status" aria-live="polite">
+          <span class="badge-rol badge-verde">SINCRONIZADO EN RED MESH</span>
+          <h3>Reporte registrado en el Centro de Operaciones</h3>
+          <p class="aviso"><strong>Simulación verificada:</strong> El estado ha sido enviado a la campana de notificaciones del líder comunitario y añadido a la bitácora cronológica.</p>
+          <ol>
+            <li>Tu dispositivo transmitió el paquete de estado por salto Bluetooth/Wi-Fi Direct.</li>
+            <li>El nodo del líder comunitario actualizó el conteo de evacuados o prioridad de rescate.</li>
+          </ol>
+          <div class="acciones-formulario">
+            <button type="button" id="btn-nuevo-reporte" class="boton boton-primario">Enviar otro reporte</button>
+            <button type="button" id="btn-ver-notificacion-enviada" class="boton boton-secundario">Abrir en Notificaciones</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HU-037/HU-038: REPORTES RECIBIDOS (Autoridad) -->
+  <section id="reportes" hidden class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion"><div>
+        <p class="eyebrow">HU-037 · HU-038 · CONSOLIDACIÓN Y VALIDACIÓN CRUZADA</p>
+        <h2>Reportes recibidos</h2>
+        <p class="subtitulo-seccion">Reportes de líderes, brigadas y residentes agrupados por zona, con hora de recepción. Los confirmados por un líder van primero; los duplicados se unifican.</p></div>
+        <div class="rep-barra"><span class="pill-tiempo"><span class="punto-verde"></span> Red mesh sincronizada</span><button type="button" id="btn-sync-reportes" class="boton boton-primario boton-chico">⟳ Sincronizar red mesh</button></div></div>
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-azul"><span class="kpi-titulo">REPORTES RECIBIDOS</span><strong id="rp-total" class="kpi-valor texto-azul">0</strong><span class="kpi-sub">por zona, sin internet</span></article>
+        <article class="kpi-card kpi-verde"><span class="kpi-titulo">CONFIRMADOS</span><strong id="rp-conf" class="kpi-valor texto-verde">0</strong><span class="kpi-sub">validados por líder</span></article>
+        <article class="kpi-card kpi-ambar"><span class="kpi-titulo">SIN CONFIRMAR</span><strong id="rp-sin" class="kpi-valor texto-ambar">0</strong><span class="kpi-sub">menor prioridad</span></article>
+        <article class="kpi-card kpi-rojo"><span class="kpi-titulo">DUPLICADOS UNIFICADOS</span><strong id="rp-dup" class="kpi-valor texto-rojo">0</strong><span class="kpi-sub">de un mismo incidente</span></article>
+      </div>
+      <div class="filtros-mapa" id="filtro-reportes" role="tablist" aria-label="Filtrar reportes">
+        <button type="button" role="tab" class="tab-mapa activo" aria-selected="true" data-f="todos">Todos</button>
+        <button type="button" role="tab" class="tab-mapa" aria-selected="false" data-f="conf">Confirmados</button>
+        <button type="button" role="tab" class="tab-mapa" aria-selected="false" data-f="sin">Sin confirmar</button>
+      </div>
+      <div id="panel-reportes" class="panel-reportes" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- MANDO TÁCTICO, EQUIPOS DESPLEGADOS E HISTORIAL -->
+  <section id="historial" hidden class="seccion" aria-labelledby="titulo-mando">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div>
+          <p class="eyebrow">RESUMEN EN TIEMPO REAL · COE CHOSICA</p>
+          <h2 id="titulo-mando">Mando táctico y equipos desplegados</h2>
+          <p class="subtitulo-seccion">Visión situacional, coordinación de brigadas y bitácora exportable para autoridades.</p>
+        </div>
+        <span class="pill-tiempo"><span class="punto-verde" aria-hidden="true"></span> Actualizado en vivo</span>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-verde">
+          <span class="kpi-titulo">PERSONAS EVACUADAS</span>
+          <strong id="kpi-evacuados" class="kpi-valor texto-verde">2,841</strong>
+          <span class="kpi-sub">+184 en la última hora</span>
+        </article>
+        <article class="kpi-card kpi-rojo">
+          <span class="kpi-titulo">PERSONAS ATRAPADAS</span>
+          <strong id="kpi-atrapados" class="kpi-valor texto-rojo">14</strong>
+          <span class="kpi-sub">5 casos de alta prioridad</span>
+        </article>
+        <article class="kpi-card kpi-azul">
+          <span class="kpi-titulo">EQUIPOS ACTIVOS</span>
+          <strong id="kpi-equipos" class="kpi-valor texto-azul">8</strong>
+          <span id="kpi-equipos-detalle" class="kpi-sub">3 en misión · 1 disponible</span>
+        </article>
+        <article class="kpi-card kpi-ambar">
+          <span class="kpi-titulo">CENTROS DISPONIBLES</span>
+          <strong class="kpi-valor texto-ambar">3/4</strong>
+          <span class="kpi-sub">Hospital Chosica al 96%</span>
+        </article>
+      </div>
+
+      <div class="bloque-tabla-equipos">
+        <div class="tabla-header-bar">
+          <div>
+            <h3>Recursos en campo · Equipos desplegados</h3>
+            <p class="nota">Haz clic en el botón de acción de cada unidad para alternar su disponibilidad operativa.</p>
+          </div>
+          <button type="button" id="btn-exportar" class="boton boton-primario">Exportar bitácora CSV</button>
+        </div>
+
+        <div class="tabla-responsive">
+          <table class="tabla-equipos">
+            <thead>
+              <tr>
+                <th scope="col">Unidad</th>
+                <th scope="col">Asignación</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Respuesta</th>
+                <th scope="col">Acción rápida</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-equipos"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bloque-bitacora">
+        <h3>Bitácora cronológica de eventos (Red Local)</h3>
+        <div id="lista-incidentes" class="tarjetas" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- HU-023/024/025/027: ESTADO DEL SECTOR (Mockups 7 y 9) -->
+  <section id="vecinos" hidden class="seccion">
+    <div class="contenedor">
+      <div class="encabezado-seccion"><div>
+        <p class="eyebrow">ESTADO DE TU COMUNIDAD · HU-023 · HU-025</p>
+        <h2>Sector Norte, Chosica</h2>
+        <p class="subtitulo-seccion">Toca el estado de cada vecino para reemplazar las listas de papel. El conteo se actualiza al instante.</p></div>
+        <span class="pill-tiempo"><span class="punto-verde"></span> Actualizado hace 30 segundos</span></div>
+      <div class="kpi-grid">
+        <article class="kpi-card kpi-verde"><span class="kpi-titulo">VECINOS REGISTRADOS</span><strong id="v-total" class="kpi-valor texto-verde">0</strong><span class="kpi-sub">conectados por mesh</span></article>
+        <article class="kpi-card kpi-rojo"><span class="kpi-titulo">A SALVO</span><strong id="v-salvo" class="kpi-valor texto-verde">0</strong><span class="kpi-sub" id="v-pct">0% de la comunidad</span></article>
+        <article class="kpi-card kpi-azul"><span class="kpi-titulo">EN CAMINO</span><strong id="v-camino" class="kpi-valor texto-azul">0</strong><span class="kpi-sub">en ruta a zona segura</span></article>
+        <article class="kpi-card kpi-ambar"><span class="kpi-titulo">SIN RESPUESTA / AYUDA</span><strong id="v-sin" class="kpi-valor texto-rojo">0</strong><span class="kpi-sub">requieren seguimiento</span></article>
+      </div>
+      <div class="tabla-responsive bloque-tabla-equipos"><table class="tabla-equipos">
+        <thead><tr><th scope="col">Vecino</th><th scope="col">Ubicación</th><th scope="col">Estado (un toque)</th><th scope="col">Conexión</th></tr></thead>
+        <tbody id="tbody-vecinos"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- HU-044: CAPACIDAD DE CENTROS (Mockups 4 y 10) -->
+  <section id="centros" hidden class="seccion">
+    <div class="contenedor">
+      <p class="eyebrow">CAPACIDAD Y DERIVACIONES · HU-044</p>
+      <h2>Centros de atención y zonas seguras</h2>
+      <p class="subtitulo-seccion">Semáforo: verde disponible, ámbar limitado, rojo lleno. Un centro lleno no se sugiere para derivar.</p>
+      <div class="grid-centros" id="grid-centros"></div>
+    </div>
+  </section>
+
+  <!-- VIDEO Y GUÍA ODS 11 -->
+  <section id="recursos" hidden class="seccion" aria-labelledby="video-titulo">
+    <div class="contenedor">
+      <p class="eyebrow">CONTEXTO Y RESILIENCIA · ODS 11</p>
+      <h2 id="video-titulo">Una comunidad preparada protege a sus vecinos.</h2>
+      <div class="dos-columnas tarjeta-blanca-grande">
+        <div>
+          <video class="video" controls preload="metadata">
+            <source src="../assets/videos/videoplayback.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+          </video>
+          <p class="nota">Crédito: UNESCO en español. Material de referencia sobre comunidades sostenibles y resiliencia ante desastres (ODS 11).</p>
+        </div>
+        <div>
+          <h3>Del ODS 11 a una red local de evacuación</h3>
+          <p>El Objetivo de Desarrollo Sostenible 11 impulsa ciudades y asentamientos humanos resilientes frente a desastres naturales. VÍA MESH traslada este principio a zonas vulnerables a huaicos.</p>
+          <ol class="lista-pasos">
+            <li>Evalúa tu nivel de amenaza en el orientador.</li>
+            <li>Ubica la ruta alterna habilitada en el mapa operativo.</li>
+            <li>Envía tu reporte de estado por texto o voz para coordinar con tu líder.</li>
+          </ol>
+          <a class="boton boton-primario" href="#orientador">Probar el recorrido completo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ========================================================================
+     PANELES DESLIZABLES: NOTIFICACIONES Y DETALLE DE INCIDENTE (Mockups)
+     ======================================================================== -->
+<div id="drawer-backdrop" class="drawer-backdrop oculto" aria-hidden="true"></div>
+
+<!-- 1. Drawer de Notificaciones (image_11120b) -->
+<aside id="drawer-notificaciones" class="drawer-panel oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-drawer-notif">
+  <div class="drawer-header">
+    <div>
+      <p class="eyebrow">ACTUALIZACIONES</p>
+      <h2 id="titulo-drawer-notif">Notificaciones</h2>
+    </div>
+    <button type="button" id="btn-cerrar-notificaciones" class="btn-cerrar-cuadro" aria-label="Cerrar panel de notificaciones">&times;</button>
+  </div>
+
+  <div class="drawer-subbar">
+    <span id="contador-pendientes-texto" class="nota">3 pendientes</span>
+    <button type="button" id="btn-marcar-leidas" class="btn-link-azul">Marcar todas como leídas</button>
+  </div>
+
+  <div id="lista-notificaciones" class="lista-notificaciones" aria-live="polite">
+    <!-- Renderizado dinámico por js/main.js -->
+  </div>
+</aside>
+
+<!-- 2. Drawer de Detalle de Incidente Activo y Despacho (image_111266) -->
+<aside id="drawer-incidente" class="drawer-panel oculto" role="dialog" aria-modal="true" aria-labelledby="titulo-drawer-incidente">
+  <div class="drawer-header">
+    <div>
+      <p class="eyebrow">INCIDENTE ACTIVO</p>
+      <h2 id="titulo-drawer-incidente">#042 · Familia aislada en ladera</h2>
+    </div>
+    <button type="button" id="btn-cerrar-incidente" class="btn-cerrar-cuadro" aria-label="Cerrar detalle de incidente">&times;</button>
+  </div>
+
+  <div class="drawer-body">
+    <div class="incidente-status-row">
+      <span id="inc-badge-criticidad" class="badge-rol badge-rojo">Crítico</span>
+      <span id="inc-tiempo" class="nota">Hace 3 min</span>
+    </div>
+
+    <!-- Vista previa táctica del incidente -->
+    <div class="mini-mapa-preview" aria-hidden="true">
+      <div class="mini-mesh-card">
+        <span class="mini-mesh-waves">((o))</span>
+      </div>
+      <div class="mini-mesh-texto">18 nodos<br>sincronizados</div>
+      <span class="mini-pin mini-pin-rojo" style="top: 36%; left: 57%;">#041</span>
+      <span class="mini-pin mini-pin-rojo" style="top: 68%; left: 48%;">#042</span>
+      <span class="mini-pin mini-pin-verde" style="top: 64%; left: 69%;">A-1</span>
+      <span class="mini-pin mini-pin-azul" style="top: 52%; left: 43%;"></span>
+    </div>
+
+    <!-- Grilla 2x2 de metadatos -->
+    <div class="meta-grid-incidente">
+      <div class="meta-celda">
+        <span class="meta-label">UBICACIÓN</span>
+        <strong id="inc-ubicacion">Sector Norte · Ladera Alta</strong>
+      </div>
+      <div class="meta-celda">
+        <span class="meta-label">PRIORIDAD</span>
+        <strong id="inc-prioridad">Respuesta inmediata</strong>
+      </div>
+      <div class="meta-celda">
+        <span class="meta-label">REPORTADO POR</span>
+        <strong id="inc-reportado">Líder Miguel Chávez</strong>
+      </div>
+      <div class="meta-celda">
+        <span class="meta-label">PERSONAS</span>
+        <strong id="inc-personas">5 por confirmar</strong>
+      </div>
+    </div>
+
+    <!-- Línea de tiempo de seguimiento -->
+    <div class="seguimiento-bloque">
+      <span class="meta-label">SEGUIMIENTO</span>
+      <ul id="inc-timeline" class="timeline-seguimiento">
+        <!-- Renderizado dinámico por js/main.js -->
+      </ul>
+    </div>
+  </div>
+
+  <!-- Acciones inferiores del panel de incidente -->
+  <div class="drawer-acciones-footer">
+    <button type="button" id="btn-drawer-ver-mapa" class="boton boton-secundario">
+      🗺️ Ver en mapa
+    </button>
+    <button type="button" id="btn-drawer-confirmar-despacho" class="boton boton-navy-solido">
+      🏠 Confirmar despacho
+    </button>
+  </div>
+</aside>
+
+
+<dialog id="modal-alerta" class="modal-dialogo modal-ancho" aria-labelledby="t-alerta">
+  <div class="modal-contenido">
+    <div class="fila-cierre"><div><p class="eyebrow">DIFUSIÓN COMUNITARIA · HU-043</p><h3 id="t-alerta" class="titulo-grande">Crear nueva alerta</h3></div>
+    <button type="button" class="btn-cerrar-cuadro" data-cerrar="modal-alerta" aria-label="Cerrar">&times;</button></div>
+    <p class="grupo-titulo">Tipo de emergencia</p><div class="chips" data-grupo="tipo"><button type="button" class="chip activo">Huaico</button><button type="button" class="chip">Inundación</button><button type="button" class="chip">Deslizamiento</button><button type="button" class="chip">Otro</button></div>
+    <p class="grupo-titulo">Zona afectada</p><div class="chips" data-grupo="zona"><button type="button" class="chip activo">Sector Norte</button><button type="button" class="chip">Sector Sur</button><button type="button" class="chip">Ladera</button><button type="button" class="chip">Cauce Río</button></div>
+    <p class="grupo-titulo">Nivel de urgencia</p><div class="chips" data-grupo="urg"><button type="button" class="chip chip-critico activo">Crítico</button><button type="button" class="chip">Alto</button><button type="button" class="chip">Medio</button></div>
+    <div class="msg-alerta"><span class="meta-label">MENSAJE A DIFUNDIR</span><p id="msg-alerta">Evacuación inmediata requerida. Ruta norte bloqueada.</p></div>
+    <p class="aviso-mesh">((o)) La alerta se difundirá por internet y por la red mesh local a <strong>24 vecinos</strong>.</p>
+    <div class="acciones-modal"><button type="button" class="boton boton-secundario" data-cerrar="modal-alerta">Cancelar</button><button type="button" id="btn-difundir" class="boton boton-peligro">🔔 Difundir alerta</button></div>
+  </div>
+</dialog>
+<dialog id="modal-transmision" class="modal-dialogo modal-onix" aria-labelledby="t-trans">
+  <div class="modal-contenido centrado">
+    <div class="antena" aria-hidden="true">((o))</div><p class="eyebrow eyebrow-ambar">RED MESH P2P</p>
+    <h3 id="t-trans" class="titulo-xl">Transmitiendo alerta…</h3>
+    <p class="suave">La alerta salta de dispositivo en dispositivo mientras se sincroniza con internet.</p>
+    <p class="contador"><strong id="cont-vecinos">0</strong> vecinos notificados</p>
+    <div class="barra-prep barra-ambar"><span id="barra-trans"></span></div>
+    <button type="button" id="btn-completar" class="boton boton-ambar boton-ancho" disabled>Completar transmisión</button>
+  </div>
+</dialog>
+<dialog id="modal-exito" class="modal-dialogo" aria-labelledby="t-exito">
+  <div class="modal-contenido centrado">
+    <div class="check-verde" aria-hidden="true">✓</div><h3 id="t-exito" class="titulo-xl">Alerta difundida</h3>
+    <p class="suave">24 vecinos fueron notificados y el COE recibió la confirmación.</p>
+    <ul class="entregas"><li><span>((o)) Red mesh</span><strong>Entregada</strong></li><li><span>🔔 Internet</span><strong>Entregada</strong></li></ul>
+    <button type="button" class="boton boton-onix boton-ancho" data-cerrar="modal-exito">Volver al panel</button>
+  </div>
+</dialog>
+<dialog id="modal-centro" class="modal-dialogo" aria-labelledby="t-centro">
+  <div class="modal-contenido"><div class="fila-cierre"><div><p class="eyebrow">CENTRO DE ATENCIÓN</p><h3 id="t-centro" class="titulo-grande"></h3></div><button type="button" class="btn-cerrar-cuadro" data-cerrar="modal-centro" aria-label="Cerrar">&times;</button></div>
+    <p id="d-centro" class="suave"></p><div class="acciones-modal"><button type="button" class="boton boton-secundario" data-cerrar="modal-centro">Ver ruta</button><button type="button" id="btn-derivar" class="boton boton-onix">Coordinar derivación</button></div></div>
+</dialog>
+<div id="overlay-prueba" class="overlay-prueba oculto" role="alert"><span class="marca-prueba">MODO PRUEBA</span><div class="icono-alerta" aria-hidden="true">⚠</div><h2>PELIGRO INMINENTE<br>HUAICO EN TU ZONA</h2><p>Evacúa hacia zona alta · <strong>Parque Central · 320 m</strong></p></div>
+
+<footer class="pie">
+  <div class="contenedor pie-grid">
+    <div>
+      <p class="pie-marca"><strong>VÍA MESH</strong> · Plataforma de Respuesta Comunitaria</p>
+      <p>Proyecto académico de Interacción Humano-Computador · ODS 11: Ciudades y comunidades sostenibles.</p>
+    </div>
+    <nav class="redes" aria-label="Redes sociales de referencia">
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+        <img src="../assets/icons/facebook.svg" alt="" aria-hidden="true" width="20" height="20">Facebook
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+        <img src="../assets/icons/instagram.svg" alt="" aria-hidden="true" width="20" height="20">Instagram
+      </a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
+        <img src="../assets/icons/youtube.svg" alt="" aria-hidden="true" width="20" height="20">YouTube
+      </a>
+      <a href="../docs/README.md">Créditos de recursos</a>
+    </nav>
+  </div>
+</footer>
+</div></div>
+
+<script src="../js/main.js" defer></script>
+</body>
+</html>
