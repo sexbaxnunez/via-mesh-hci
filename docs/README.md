@@ -2,7 +2,7 @@
 
 Proyecto académico desarrollado para el curso **HCI for UX Design (1ASI0784)** de la **Universidad Peruana de Ciencias Aplicadas (UPC)** — Ciclo 2026-20 (Trabajo Final TB2), alineado con el **ODS 11**.
 
-> **Nota de simulación:** Prototipo simulado en HTML, CSS y JavaScript: no hay red mesh real, alertas operativas reales ni almacenamiento persistente en servidor externo.
+> **Nota de simulación:** Prototipo simulado en HTML, CSS y JavaScript: no hay red mesh real, alertas operativas reales ni almacenamiento persistente en servidor externo.``
 
 ## Descripción de la solución
 VÍA MESH es una plataforma web responsive centrada en el usuario para apoyar la prevención, coordinación y evacuación comunitaria ante huaicos e inundaciones cuando la conectividad celular o el internet fallan:
